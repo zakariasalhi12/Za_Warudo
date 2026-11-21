@@ -361,6 +361,7 @@ dependencies = [
  "dotenvy",
  "fluxencrypt",
  "fluxencrypt-async",
+ "rand",
  "reqwest",
  "serde_json",
  "tokio",
