@@ -3,8 +3,20 @@ name = "destroyer"
 version = "0.1.0"
 edition = "2024"
 
+[profile.release]
+strip = "symbols"          # Removes debuginfo + symbol table (function/variable names)
+panic = "abort"            # Kills the process on panic — no unwinding tables, no stack trace logic
+codegen-units = 1          # Single unit — maximum LLVM optimization, harder to reverse
+lto = true                 # Link-Time Optimization — cross-crate inlining, smaller & more opaque
+opt-level = "z"            # Optimize aggressively for size — eliminates dead code, obfuscates flow
+
+[profile.release.package."*"]
+opt-level = 3
+
 [dependencies]
 dirs = "7.0.0"
 dotenvy = "0.15.7"
 fluxencrypt = "0.8.3"
 fluxencrypt-async = "0.8.3"
+reqwest = { version = "0.12", features = ["blocking", "json", "rustls-tls"] }
+serde_json = "1.0.154"
