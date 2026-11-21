@@ -1,5 +1,5 @@
-pub use reqwest::Client;
-pub use serde_json::json;
+use reqwest::Client;
+use serde_json::json;
 use tokio::runtime::Handle;
 
 pub struct DiscordWebhook {
