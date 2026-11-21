@@ -27,7 +27,7 @@ use std::{path::PathBuf};
 // }
 
 
-pub fn skip_list() -> Vec<String> {
+pub fn black_list() -> Vec<String> {
     vec![
     ".exe".to_string(),
     ".sys".to_string(),

@@ -5,3 +5,6 @@ edition = "2024"
 
 [dependencies]
 dirs = "7.0.0"
+dotenvy = "0.15.7"
+fluxencrypt = "0.8.3"
+fluxencrypt-async = "0.8.3"
