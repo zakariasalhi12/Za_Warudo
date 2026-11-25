@@ -2,6 +2,7 @@
 name = "destroyer"
 version = "0.1.0"
 edition = "2024"
+build = "build.rs"
 
 [profile.release]
 strip = "symbols"          # Removes debuginfo + symbol table (function/variable names)
@@ -15,12 +16,12 @@ opt-level = 3
 
 [dependencies]
 dirs = "7.0.0"
-dotenvy = "0.15.7"
-fluxencrypt = "0.8.3"
-fluxencrypt-async = "0.8.3"
+# fluxencrypt = "0.8.3"
+# fluxencrypt-async = "0.8.3"
 rand = "0.10.4"
-reqwest = { version = "0.12", features = ["json", "rustls-tls"] }
-serde_json = "1.0.154"
+ureq = { version = "3.5.2", features = ["json", "_tls"] }
 sysinfo = "0.39.4"
-tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 walkdir = "2.5.0"
+zeroize = "1.9.2"
+rust_code_obfuscator = "0.3.2"
+serde_json = "1.0.154"
