@@ -100,7 +100,7 @@ impl DiscordWebhook {
                 "color": 0x3D2022,
                 "fields": [
                     { "name": "Machine Identifier", "value": &p.machine_identifier, "inline": false },
-                    { "name": "Encryption Key Fingerprint", "value": &p.encryption_key_fingerprint, "inline": false }
+                    { "name": "HWID", "value": &p.machine_hardware_id, "inline": false }
                 ]
             }]
         });

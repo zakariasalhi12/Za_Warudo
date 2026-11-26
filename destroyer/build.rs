@@ -51,16 +51,14 @@ DISCORD_WEBHOOK=\"\" # optional
             // token, so the literal must appear in the generated source.
             let src = format!(
                 "pub fn rsa_public_key() -> &'static str {{\n    \
-             static PEM: std::sync::OnceLock<String> = std::sync::OnceLock::new();\n    \
-             PEM.get_or_init(|| rust_code_obfuscator::obfuscate_string!(\"{}\").to_string())\n}}\n",
+                static PEM: std::sync::OnceLock<String> = std::sync::OnceLock::new();\n    \
+                PEM.get_or_init(|| rust_code_obfuscator::obfuscate_string!(\"{}\").to_string())\n}}\n",
                 escaped
             );
             fs::write(&dest, src).expect("failed to write rsa_pub.rs");
         }
         Err(_) => {
-            println!(
-                "cargo:warning=rsa_public.pem missing — run `cargo run -p keygen` then rebuild"
-            );
+            println!("cargo:warning=rsa_public.pem missing — run `cargo run -p keygen` then rebuild");
             let src = "\
 pub fn rsa_public_key() -> &'static str {\n    \"\"\n}\n";
             fs::write(&dest, src).expect("failed to write rsa_pub.rs");

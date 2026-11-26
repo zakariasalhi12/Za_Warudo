@@ -16,16 +16,16 @@ pub trait Channel: Send + Sync {
     fn validate(&self) -> Result<(), ChannelError>;
     fn destroy(&mut self) {}
 }
-
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ExfilPayload {
     pub machine_identifier: String,
-    pub encryption_key_fingerprint: String,
+    pub machine_hardware_id: String,
 }
 
 impl ExfilPayload {
     pub fn destroy(&mut self) {
         self.machine_identifier.zeroize();
-        self.encryption_key_fingerprint.zeroize();
+        self.machine_hardware_id.zeroize();
     }
 }
 
