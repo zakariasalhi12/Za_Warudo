@@ -5,6 +5,10 @@ use std::path::{Path, PathBuf};
 use sysinfo::Disks;
 use rust_code_obfuscator::{obfuscate_str, obfuscate_string};
 
+pub fn validate_file(file: PathBuf) -> bool {
+    true
+}
+
 pub fn drive_roots() -> Vec<PathBuf> {
     Disks::new_with_refreshed_list()
         .list()

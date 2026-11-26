@@ -18,14 +18,12 @@ pub trait Channel: Send + Sync {
 }
 
 pub struct ExfilPayload {
-    pub private_key: String,
     pub machine_identifier: String,
     pub encryption_key_fingerprint: String,
 }
 
 impl ExfilPayload {
     pub fn destroy(&mut self) {
-        self.private_key.zeroize();
         self.machine_identifier.zeroize();
         self.encryption_key_fingerprint.zeroize();
     }
