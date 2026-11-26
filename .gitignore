@@ -24,3 +24,7 @@ rustc-ice-*.txt
 #.idea/
 
 .env
+*.pem
+*.mp3
+*.png
+*.jpeg

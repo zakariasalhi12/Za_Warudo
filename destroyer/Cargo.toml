@@ -27,3 +27,7 @@ rust_code_obfuscator = "0.3.2"
 serde_json = "1.0.154"
 self-replace = "1.5.1"
 device-fingerprint = "0.1.1"
+rodio = "0.21"
+eframe = "0.37.0"
+egui_extras = { version = "0.37.0", features = ["all_loaders"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
