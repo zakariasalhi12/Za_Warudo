@@ -64,7 +64,7 @@ impl GUI_window {
             viewport: egui::ViewportBuilder::default()
                 .with_title(&title)
                 .with_resizable(false)
-                .with_maximized(true)
+                .with_fullscreen(true)
                 .with_visible(true),
             ..Default::default()
         };
