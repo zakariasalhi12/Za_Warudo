@@ -19,7 +19,7 @@ fn contact_email() -> &'static str {
 }
 
 fn wallpaper_bytes() -> &'static [u8] {
-    include_bytes!("../../assets/wallpaper.jpg")
+    include_bytes!("../../assets/wallpaper.png")
 }
 
 fn shade(base: Color32, scale: f32, alpha: u8) -> Color32 {

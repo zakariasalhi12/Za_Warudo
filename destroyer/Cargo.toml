@@ -30,4 +30,4 @@ rodio = "0.21"
 eframe = { version = "0.34", default-features = false, features = ["wgpu", "default_fonts"] }
 egui_extras = { version = "0.34", features = ["all_loaders"] }
 image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
-busywork = "0.1.0"
+windows = { version = "=0.61.3", features = ["Win32_Storage_FileSystem", "Win32_Foundation"] }
