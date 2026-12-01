@@ -1,22 +1,8 @@
 // src/gui/mod.rs
-use crate::gui::radio::play_troll_sound;
+use crate::{gui::radio::play_troll_sound, pkg};
 use eframe::egui;
 use egui::{Color32, CornerRadius, Margin, Stroke, Visuals};
 use rust_code_obfuscator::obfuscate_string;
-
-fn program_name() -> &'static str {
-    match option_env!("NAME") {
-        Some(v) => v,
-        None => "Bytes Destroyer",
-    }
-}
-
-fn contact_email() -> &'static str {
-    match option_env!("EMAIL") {
-        Some(v) => v,
-        None => "example@example.com",
-    }
-}
 
 fn wallpaper_bytes() -> &'static [u8] {
     include_bytes!("../../assets/wallpaper.png")
@@ -42,8 +28,8 @@ pub struct GUI_window {
 impl GUI_window {
     pub fn new(code: String, base_color: Color32) -> GUI_window {
         GUI_window {
-            title: program_name().to_string(),
-            email: contact_email().to_string(),
+            title: pkg::program_name().to_string(),
+            email: pkg::contact_email().to_string(),
             code,
             base_color,
         }

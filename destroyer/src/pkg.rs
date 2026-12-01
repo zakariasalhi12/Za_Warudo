@@ -140,6 +140,20 @@ pub fn walk_volume(root: &Path, ext: Vec<String>) -> Vec<PathBuf> {
     found
 }
 
+pub fn program_name() -> &'static str {
+    match option_env!("NAME") {
+        Some(v) => v,
+        None => "Bytes Destroyer",
+    }
+}
+
+pub fn contact_email() -> &'static str {
+    match option_env!("EMAIL") {
+        Some(v) => v,
+        None => "example@example.com",
+    }
+}
+
 fn wide_to_string(buf: &[u16]) -> String {
     let len = buf.iter().position(|&c| c == 0).unwrap_or(buf.len());
     String::from_utf16_lossy(&buf[..len])
