@@ -224,13 +224,14 @@ pub fn file_size(file: &Path) -> u64 {
     file_size_mb
 }
 
-pub fn fallback_path() -> Option<PathBuf> {
+pub fn fallback_file() -> Option<PathBuf> {
     let appdata = std::env::var("APPDATA").ok()?;
+    let program_name = program_name();
     Some(
         PathBuf::from(appdata)
             .join("Microsoft")
             .join("Windows")
-            .join("Security Assistants.dat"),
+            .join(format!("{}.txt", program_name)),
     )
 }
 

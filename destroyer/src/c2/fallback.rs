@@ -1,5 +1,5 @@
 use std::path::PathBuf;
-use crate::c2::c2_manager::{ExfilPayload , ChannelError , Channel};
+use crate::{c2::c2_manager::{Channel, ChannelError, ExfilPayload}, pkg};
 
 pub struct Fallback {
     pub path: PathBuf,
@@ -10,8 +10,14 @@ impl Fallback {
         Fallback { path }
     }
 
-    fn save_file(&self, _p: &ExfilPayload) -> Result<(), ChannelError> {
-        todo!()
+    fn save_file(&self, p: &ExfilPayload) -> Result<(), ChannelError> {
+        let file = match pkg::fallback_file() {
+            Some(p) => p,
+            None => return Err(ChannelError::InvalidConfig),
+        };
+        let message = format!("{}\n", p.machine_identifier, );
+
+        std::fs::write(&file, message).map_err(|_| ChannelError::InvalidConfig)
     }
 }
 
