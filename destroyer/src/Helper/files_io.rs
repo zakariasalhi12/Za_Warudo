@@ -23,10 +23,7 @@ pub fn get_file_extension(file: &Path) -> String {
 }
 
 pub fn file_size(file: &Path) -> u64 {
-    let metadata = std::fs::metadata(&file);
-    let file_size_mb = metadata.map(|m| m.len() / (1024 * 1024)).unwrap_or(0);
-
-    file_size_mb
+    std::fs::metadata(file).map(|m| m.len()).unwrap_or(0)
 }
 
 pub fn fallback_file() -> Option<PathBuf> {

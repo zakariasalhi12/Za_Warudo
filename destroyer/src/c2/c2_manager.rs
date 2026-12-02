@@ -20,12 +20,14 @@ pub trait Channel: Send + Sync {
 pub struct ExfilPayload {
     pub machine_identifier: String,
     pub machine_hardware_id: String,
+    pub nonce_hex: String,   // NEW
 }
 
 impl ExfilPayload {
     pub fn destroy(&mut self) {
         self.machine_identifier.zeroize();
         self.machine_hardware_id.zeroize();
+        self.nonce_hex.zeroize();
     }
 }
 
