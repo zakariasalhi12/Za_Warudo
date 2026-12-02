@@ -2,7 +2,7 @@
 use std::{sync::OnceLock, time::Duration};
 use serde_json::json;
 use zeroize::Zeroize;
-use crate::c2::c2_manager::{Channel, ChannelError, ExfilPayload};
+use crate::C2::c2_manager::{Channel, ChannelError, ExfilPayload};
 use rust_code_obfuscator::obfuscate_string;
 
 const TIMEOUT: Duration = Duration::from_secs(10);
