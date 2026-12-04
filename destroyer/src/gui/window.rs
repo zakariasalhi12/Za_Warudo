@@ -1,6 +1,6 @@
 use crate::gui::radio;
 // src/gui/mod.rs
-use crate::{gui::radio::play_zero, gui::radio::play_za_warudo};
+use crate::{gui::radio::play_za_warudo};
 use destroyer::Helper;
 use eframe::egui;
 use egui::{Color32, CornerRadius, Margin, Stroke, Visuals};
@@ -46,7 +46,6 @@ pub struct GuiStats {
 pub struct GUI_window {
     title: String,
     email: String,
-    code: String,
     base_color: Color32,
     on_submit: Option<SubmitCallback>,
     stats: GuiStats,
@@ -57,7 +56,6 @@ impl GUI_window {
         GUI_window {
             title: Helper::global_var::program_name().to_string(),
             email: Helper::global_var::contact_email().to_string(),
-            code,
             base_color,
             on_submit: None,
             stats: GuiStats::default(),
@@ -80,7 +78,6 @@ impl GUI_window {
     pub fn build_gui(&mut self) -> &Self {
         let title = self.title.clone();
         let email = self.email.clone();
-        let code = self.code.clone();
         let base_color = self.base_color;
         let on_submit = self.on_submit.take();
         let stats = self.stats;
@@ -109,16 +106,9 @@ impl GUI_window {
                 Ok(Box::new(GuiApp {
                     title,
                     email,
-                    code,
                     base_color,
-                    input: String::new(),
-                    last_submit: None,
-                    on_submit,
                     started_at: Instant::now(),
-                    focus_requested: false,
                     stats,
-                    attempts: 0,
-                    locked: false,
                 }))
             }),
         ) {
@@ -152,16 +142,9 @@ fn apply_theme(ctx: &egui::Context, base: Color32) {
 struct GuiApp {
     title: String,
     email: String,
-    code: String,
     base_color: Color32,
-    input: String,
-    last_submit: Option<String>,
-    on_submit: Option<SubmitCallback>,
     started_at: Instant,
-    focus_requested: bool,
     stats: GuiStats,
-    attempts: u32,
-    locked: bool,
 }
 
 impl eframe::App for GuiApp {
@@ -312,7 +295,7 @@ impl eframe::App for GuiApp {
                                     section_header(
                                         ui,
                                         obf(obfuscate_string!(
-                                            "To unlock them, contact me with your encryption code"
+                                            "To unlock them, contact me"
                                         )),
                                         muted,
                                     );
@@ -330,269 +313,7 @@ impl eframe::App for GuiApp {
                                             );
                                         });
 
-                                    ui.add_space(12.0);
-
-                                    section_header(
-                                        ui,
-                                        obf(obfuscate_string!("Your encryption code is")),
-                                        muted,
-                                    );
-                                    egui::Frame::default()
-                                        .fill(data_fill)
-                                        .stroke(Stroke::new(1.0, data_border))
-                                        .corner_radius(CornerRadius::same(2))
-                                        .inner_margin(Margin::symmetric(20, 10))
-                                        .show(ui, |ui| {
-                                            ui.label(
-                                                egui::RichText::new(&self.code)
-                                                    .size(18.0)
-                                                    .color(accent)
-                                                    .monospace()
-                                                    .strong(),
-                                            );
-                                        });
-
-                                    ui.add_space(16.0);
-
-                                    // ---- Input + SUBMIT ----
-                                    let attempts_left = 3u32.saturating_sub(self.attempts);
-
-                                    section_header(
-                                        ui,
-                                        obf(obfuscate_string!("ENTER RESPONSE")),
-                                        muted,
-                                    );
-
-                                    // Attempts indicator
-                                    let attempts_color = if attempts_left == 0 {
-                                        Color32::from_rgb(220, 60, 60)
-                                    } else if attempts_left == 1 {
-                                        Color32::from_rgb(230, 150, 40)
-                                    } else {
-                                        muted
-                                    };
-                                    let attempts_prefix =
-                                        obf(obfuscate_string!("attempts left: "));
-                                    ui.label(
-                                        egui::RichText::new(format!(
-                                            "{}{} / 3",
-                                            attempts_prefix, attempts_left
-                                        ))
-                                        .size(11.0)
-                                        .monospace()
-                                        .italics()
-                                        .color(attempts_color),
-                                    );
-                                    ui.add_space(4.0);
-
-                                    let mut submitted = false;
-                                    let row_width = ui.available_width();
-                                    let button_w = 132.0;
-                                    let spacing = 10.0;
-                                    let field_w = (row_width - button_w - spacing).max(120.0);
-
-                                    egui::Frame::default()
-                                        .fill(Color32::from_black_alpha(190))
-                                        .stroke(Stroke::new(
-                                            1.5,
-                                            jojo_gold.gamma_multiply(0.7),
-                                        ))
-                                        .corner_radius(CornerRadius::same(10))
-                                        .inner_margin(Margin::symmetric(8, 6))
-                                        .show(ui, |ui| {
-                                            ui.horizontal(|ui| {
-                                                let te = egui::TextEdit::singleline(
-                                                    &mut self.input,
-                                                )
-                                                .hint_text(obf(obfuscate_string!(
-                                                    "Submit Your Code here"
-                                                )))
-                                                .font(egui::TextStyle::Monospace)
-                                                .desired_width(field_w)
-                                                .margin(Margin::symmetric(10, 8))
-                                                .text_color(data_text)
-                                                .frame(egui::Frame::NONE)
-                                                .interactive(!self.locked);
-
-                                                let resp = ui.add(te);
-
-                                                if !self.focus_requested && !self.locked {
-                                                    resp.request_focus();
-                                                    self.focus_requested = true;
-                                                }
-
-                                                if !self.locked
-                                                    && resp.lost_focus()
-                                                    && ui.input(|i| {
-                                                        i.key_pressed(egui::Key::Enter)
-                                                    })
-                                                {
-                                                    submitted = true;
-                                                }
-
-                                                ui.add_space(spacing);
-
-                                                let btn_color = if self.locked {
-                                                    Color32::from_rgb(90, 90, 90)
-                                                } else {
-                                                    jojo_gold
-                                                };
-
-                                                let (rect, btn_resp) =
-                                                    ui.allocate_exact_size(
-                                                        egui::vec2(button_w, 34.0),
-                                                        if self.locked {
-                                                            egui::Sense::hover()
-                                                        } else {
-                                                            egui::Sense::click()
-                                                        },
-                                                    );
-
-                                                let pressed = !self.locked
-                                                    && btn_resp.is_pointer_button_down_on();
-                                                let bottom = if pressed {
-                                                    lerp_color(
-                                                        btn_color,
-                                                        Color32::BLACK,
-                                                        0.25,
-                                                    )
-                                                } else {
-                                                    btn_color
-                                                };
-                                                paint_vertical_gradient(
-                                                    ui.painter(),
-                                                    rect,
-                                                    17,
-                                                    btn_color,
-                                                    bottom,
-                                                );
-
-                                                ui.painter().text(
-                                                    rect.center(),
-                                                    egui::Align2::CENTER_CENTER,
-                                                    obf(obfuscate_string!("SUBMIT")),
-                                                    egui::FontId::monospace(14.0),
-                                                    Color32::BLACK,
-                                                );
-
-                                                if btn_resp.clicked() && !self.locked {
-                                                    submitted = true;
-                                                }
-                                            });
-                                        });
-
-                                    if submitted
-                                        && !self.input.is_empty()
-                                        && !self.locked
-                                    {
-                                        let value = self.input.clone();
-                                        self.last_submit = Some(value.clone());
-
-                                        // Compare against the displayed code.
-                                        // Replace this with real verification if needed.
-                                        let normalized_input =
-                                            value.trim().to_lowercase();
-                                        let normalized_code =
-                                            self.code.trim().to_lowercase();
-
-                                        if normalized_input == normalized_code {
-                                            // Success — no attempt consumed.
-                                            if let Some(cb) = self.on_submit.as_mut() {
-                                                cb(value);
-                                            }
-                                        } else {
-                                            self.attempts += 1;
-                                            if self.attempts >= 3 {
-                                                self.locked = true;
-                                            }
-                                            // Still forward for logging.
-                                            if let Some(cb) = self.on_submit.as_mut() {
-                                                cb(value);
-                                            }
-                                        }
-
-                                        self.input.clear();
-                                    }
-
-                                    // ---- Lockout banner ----
-                                    if self.locked {
-                                        ui.add_space(10.0);
-                                        egui::Frame::default()
-                                            .fill(Color32::from_rgba_unmultiplied(
-                                                90, 10, 10, 200,
-                                            ))
-                                            .stroke(Stroke::new(
-                                                2.0,
-                                                Color32::from_rgb(220, 60, 60),
-                                            ))
-                                            .corner_radius(CornerRadius::same(6))
-                                            .inner_margin(Margin::symmetric(16, 12))
-                                            .show(ui, |ui| {
-                                                ui.vertical_centered(|ui| {
-                                                    ui.label(
-                                                        egui::RichText::new(obf(
-                                                            obfuscate_string!(
-                                                                "GAME OVER"
-                                                            ),
-                                                        ))
-                                                        .size(22.0)
-                                                        .strong()
-                                                        .monospace()
-                                                        .color(Color32::from_rgb(
-                                                            255, 80, 80,
-                                                        )),
-                                                    );
-                                                    ui.add_space(4.0);
-                                                    ui.label(
-                                                        egui::RichText::new(obf(
-                                                            obfuscate_string!(
-                                                                "You had 3 tries. You used 3 tries. Now the files are mine forever."
-                                                            ),
-                                                        ))
-                                                        .size(12.0)
-                                                        .monospace()
-                                                        .color(Color32::from_rgb(
-                                                            255, 220, 220,
-                                                        )),
-                                                    );
-                                                    ui.add_space(2.0);
-                                                    ui.label(
-                                                        egui::RichText::new(obf(
-                                                            obfuscate_string!(
-                                                                "Skill issue. Have fun explaining this to your boss."
-                                                            ),
-                                                        ))
-                                                        .size(11.0)
-                                                        .monospace()
-                                                        .italics()
-                                                        .color(Color32::from_rgb(
-                                                            255, 180, 180,
-                                                        )),
-                                                    );
-                                                });
-                                            });
-
-                                        ui.ctx().request_repaint();
-                                    }
-
-                                    if let Some(last) = &self.last_submit {
-                                        ui.add_space(8.0);
-                                        let prefix =
-                                            obf(obfuscate_string!("TRANSMISSION LOG: "));
-                                        ui.label(
-                                            egui::RichText::new(format!(
-                                                "{}{}",
-                                                prefix, last
-                                            ))
-                                            .size(11.0)
-                                            .monospace()
-                                            .color(muted)
-                                            .italics(),
-                                        );
-                                    }
-
                                     ui.add_space(14.0);
-
                                     ui.label(
                                         egui::RichText::new(obf(obfuscate_string!(
                                             "p.s. don't poke the encrypted files, they bite."

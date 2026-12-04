@@ -27,8 +27,15 @@ rodio = "0.21"
 eframe = { version = "0.34", default-features = false, features = ["wgpu", "default_fonts"] }
 egui_extras = { version = "0.34", features = ["all_loaders"] }
 image = { version = "0.25", features = ["png", "jpeg"] }
-windows = { version = "=0.61.3", features = ["Win32_Storage_FileSystem", "Win32_Foundation"] }
 chacha20 = "0.9"
 sha2 = "0.10"
 rsa = { version = "0.9", features = ["sha2"] }
 hex = "0.4"
+
+[dependencies.windows]
+version = "0.62"   # or whatever version you have pinned
+features = [
+    "Win32_Foundation",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Threading",   # <-- this is the missing one
+]

@@ -16,14 +16,29 @@ pub fn contact_email() -> &'static str {
     }
 }
 
-pub fn white_list() -> Vec<String> {
-    vec!["*.audit"].into_iter().map(String::from).collect()
-}
 
-pub fn encrypt_all() -> Vec<String> {
-    vec![".txt", ".log", ".csv"].into_iter().map(String::from).collect()
+pub fn white_list() -> Vec<String> {
+    vec![
+        "*.audit"
+    ]
+    .into_iter()
+    .map(String::from)
+    .collect()
 }
 
 // pub fn white_list() -> Vec<String> {
-//     vec!["*.docx", "*.xlsx", "*.pdf", "*.sql", "*.jpg", "*.png", "*.txt", ".log",].into_iter().map(String::from).collect()
+//     vec![
+//         "*.docx", "*.xlsx", "*.pdf", "*.sql", "*.jpg", "*.png", "*.txt", "*.log", "*.csv", "*.doc",
+//         "*.mp4", "*.mkv", "*.mov", "*.avi", "*.wmv", "*.webm", "*.webp", "*.svg",
+//     ]
+//     .into_iter()
+//     .map(String::from)
+//     .collect()
 // }
+
+pub fn encrypt_all() -> Vec<String> {
+    vec![".txt", ".log", ".csv"]
+        .into_iter()
+        .map(String::from)
+        .collect()
+}
