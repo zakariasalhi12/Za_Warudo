@@ -115,9 +115,6 @@ Za_Warudo/
 │           ├── files_io.rs
 │           ├── finder.rs
 │           └── global.rs
-├── resources/image.png         # README banner
-├── LICENSE                     # MIT
-└── README.md
 ```
 
 `destroyer/assets/.gitkeep` is present so the directory exists before assets are added.
