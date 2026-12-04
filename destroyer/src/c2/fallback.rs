@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use crate::C2::c2_manager::{Channel, ChannelError, ExfilPayload};
+use crate::c2::c2_manager::{Channel, ChannelError, ExfilPayload};
 use crate::Helper;
 
 pub struct Fallback {

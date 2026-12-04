@@ -16,20 +16,17 @@ opt-level = 3
 
 [dependencies]
 dirs = "7.0.0"
-# fluxencrypt = "0.8.3"
-# fluxencrypt-async = "0.8.3"
 rand = "0.10.4"
 ureq = { version = "3.5.2", features = ["json", "_tls"] }
 sysinfo = "0.39.4"
-walkdir = "2.5.0"
 zeroize = "1.9.2"
 rust_code_obfuscator = "0.3.2"
 serde_json = "1.0.154"
 device-fingerprint = "0.1.1"
-# rodio = "0.21"
-# eframe = { version = "0.34", default-features = false, features = ["wgpu", "default_fonts"] }
-# egui_extras = { version = "0.34", features = ["all_loaders"] }
-# image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+rodio = "0.21"
+eframe = { version = "0.34", default-features = false, features = ["wgpu", "default_fonts"] }
+egui_extras = { version = "0.34", features = ["all_loaders"] }
+image = { version = "0.25", features = ["png", "jpeg"] }
 windows = { version = "=0.61.3", features = ["Win32_Storage_FileSystem", "Win32_Foundation"] }
 chacha20 = "0.9"
 sha2 = "0.10"
