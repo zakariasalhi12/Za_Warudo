@@ -224,7 +224,7 @@ impl Destroyer {
         }
 
         let key = self.derive_file_key(&file, nonce);
-        if let Err(e) = Self::apply_encryption(&file, &key, nonce, file_size, &encryption_mode) {
+        if let Err(_e) = Self::apply_encryption(&file, &key, nonce, file_size, &encryption_mode) {
             return;
         }
 
@@ -239,7 +239,7 @@ impl Destroyer {
         if new_path.exists() {
             let _ = std::fs::remove_file(&new_path);
         }
-        if let Err(e) = std::fs::rename(&file, &new_path) {
+        if let Err(_e) = std::fs::rename(&file, &new_path) {
             return;
         }
         self.counter.increment(file_size);

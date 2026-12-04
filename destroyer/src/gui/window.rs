@@ -49,7 +49,7 @@ pub struct GUI_window {
 }
 
 impl GUI_window {
-    pub fn new(code: String, base_color: Color32) -> GUI_window {
+    pub fn new(_code: String, base_color: Color32) -> GUI_window {
         GUI_window {
             title: Helper::global_var::program_name().to_string(),
             email: Helper::global_var::contact_email().to_string(),
@@ -117,14 +117,14 @@ fn apply_theme(ctx: &egui::Context, base: Color32) {
     visuals.extreme_bg_color = shade(base, 0.03, 255);
     visuals.override_text_color = Some(shade(base, 1.0, 230));
 
-    visuals.widgets.noninteractive.bg_stroke = Stroke::new(1.0, shade(base, 0.20, 255));
-    visuals.widgets.noninteractive.fg_stroke = Stroke::new(1.0, shade(base, 0.60, 255));
-    visuals.widgets.inactive.fg_stroke = Stroke::new(1.0, shade(base, 0.80, 255));
-    visuals.widgets.hovered.fg_stroke = Stroke::new(1.5, shade(base, 1.0, 255));
-    visuals.widgets.active.fg_stroke = Stroke::new(1.5, shade(base, 1.0, 255));
+    visuals.widgets.noninteractive.bg_stroke = Stroke::new(1.0_f32, shade(base, 0.20, 255));
+    visuals.widgets.noninteractive.fg_stroke = Stroke::new(1.0_f32, shade(base, 0.60, 255));
+    visuals.widgets.inactive.fg_stroke = Stroke::new(1.0_f32, shade(base, 0.80, 255));
+    visuals.widgets.hovered.fg_stroke = Stroke::new(1.5_f32, shade(base, 1.0, 255));
+    visuals.widgets.active.fg_stroke = Stroke::new(1.5_f32, shade(base, 1.0, 255));
 
     visuals.selection.bg_fill = shade(base, 0.45, 255);
-    visuals.selection.stroke = Stroke::new(1.0, shade(base, 1.0, 255));
+    visuals.selection.stroke = Stroke::new(1.0_f32, shade(base, 1.0, 255));
 
     ctx.set_visuals(visuals);
 }
@@ -170,7 +170,7 @@ impl eframe::App for GuiApp {
             .frame(
                 egui::Frame::default()
                     .fill(Color32::from_rgba_unmultiplied(8, 10, 20, 220))
-                    .stroke(Stroke::new(1.0, jojo_gold.gamma_multiply(0.6)))
+                    .stroke(Stroke::new(1.0_f32, jojo_gold.gamma_multiply(0.6)))
                     .inner_margin(Margin::symmetric(24, 10)),
             )
             .show_inside(ui, |ui| {
@@ -220,7 +220,7 @@ impl eframe::App for GuiApp {
                     |ui| {
                         egui::Frame::default()
                             .fill(card_fill)
-                            .stroke(Stroke::new(3.0, jojo_gold))
+                            .stroke(Stroke::new(3.0_f32, jojo_gold))
                             .corner_radius(CornerRadius::same(4))
                             .inner_margin(Margin::symmetric(30, 24))
                             .show(ui, |ui| {
@@ -291,7 +291,7 @@ impl eframe::App for GuiApp {
                                     );
                                     egui::Frame::default()
                                         .fill(data_fill)
-                                        .stroke(Stroke::new(1.0, data_border))
+                                        .stroke(Stroke::new(1.0_f32, data_border))
                                         .corner_radius(CornerRadius::same(2))
                                         .inner_margin(Margin::symmetric(20, 10))
                                         .show(ui, |ui| {
@@ -361,7 +361,7 @@ fn stat_card(
 ) {
     egui::Frame::default()
         .fill(fill)
-        .stroke(Stroke::new(1.0, border))
+        .stroke(Stroke::new(1.0_f32, border))
         .corner_radius(CornerRadius::same(4))
         .inner_margin(Margin::symmetric(14, 10))
         .show(ui, |ui| {
@@ -432,7 +432,7 @@ fn paint_scanlines(ui: &egui::Ui, rect: egui::Rect, color: Color32) {
     while y < rect.bottom() {
         painter.line_segment(
             [egui::pos2(rect.left(), y), egui::pos2(rect.right(), y)],
-            Stroke::new(1.0, color),
+            Stroke::new(1.0_f32, color),
         );
         y += 4.0;
     }
