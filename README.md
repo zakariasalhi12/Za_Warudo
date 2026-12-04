@@ -1,7 +1,7 @@
 # Za_Warudo
 
 
-A JoJo's Bizarre Adventure–themed ransomware proof-of-concept for Windows, written in Rust. It demonstrates the complete encryption → exfiltration → extortion loop: files are encrypted in place with per-file ChaCha20 keys derived from a machine-bound master secret, a locally stored RSA-wrapped recovery blob is written before any damage occurs, an optional Discord webhook reports the hit, and a fullscreen extortion GUI collects the contact address.
+A JoJo's Bizarre Adventure–themed ransomware for Windows, written in Rust. It demonstrates the complete encryption → exfiltration → extortion loop: files are encrypted in place with per-file ChaCha20 keys derived from a machine-bound master secret, a locally stored RSA-wrapped recovery blob is written before any damage occurs, an optional Discord webhook reports the hit, and a fullscreen extortion GUI collects the contact address.
 
 ![Za_Warudo](resources/image.png)
 
