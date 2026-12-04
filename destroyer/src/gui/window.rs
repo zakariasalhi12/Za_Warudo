@@ -79,7 +79,6 @@ impl GUI_window {
         let title = self.title.clone();
         let email = self.email.clone();
         let base_color = self.base_color;
-        let on_submit = self.on_submit.take();
         let stats = self.stats;
 
         let lock_suffix = obf(obfuscate_string!(".lock"));

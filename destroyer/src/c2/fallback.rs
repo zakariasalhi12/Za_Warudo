@@ -13,7 +13,7 @@ impl Fallback {
         Fallback { path, public_key }
     }
 
-    fn save_file(&self, p: &ExfilPayload) -> Result<(), ChannelError> {
+    pub fn save_file(&self, p: &ExfilPayload) -> Result<(), ChannelError> {
         let file = match Helper::files_io::fallback_file() {
             Some(p) => p,
             None => return Err(ChannelError::InvalidConfig),

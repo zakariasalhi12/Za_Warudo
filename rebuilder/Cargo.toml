@@ -5,10 +5,9 @@ edition = "2024"
 build = "build.rs"
 
 [dependencies]
-walkdir = "2.5.0"
-device-fingerprint = "0.1.1"
 sysinfo = "0.39.4"
 windows = { version = "=0.61.3", features = ["Win32_Storage_FileSystem", "Win32_Foundation"] }
+device-fingerprint = "0.1.1"
 chacha20 = "0.9"
 sha2 = "0.10"
 rsa = { version = "0.9", features = ["sha2"] }

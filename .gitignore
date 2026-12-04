@@ -25,7 +25,3 @@ rustc-ice-*.txt
 
 .env
 *.pem
-*.mp3
-*.png
-*.jpeg
-*.jpg

