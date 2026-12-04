@@ -4,14 +4,14 @@ use std::path::Path;
 use rand::rngs::SysRng;
 use rsa::{
     pkcs8::{EncodePrivateKey, EncodePublicKey, LineEnding},
-    RsaPrivateKey, RsaPublicKey,
+    PrivateKey, PublicKey,
 };
 
 const KEY_BITS: usize = 4096;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let private = RsaPrivateKey::new(&mut SysRng, KEY_BITS)?;
-    let public = RsaPublicKey::from(&private);
+    let private = PrivateKey::new(&mut SysRng, KEY_BITS)?;
+    let public = PublicKey::from(&private);
 
     let priv_pem = private.to_pkcs8_pem(LineEnding::LF)?;
     let pub_pem = public.to_public_key_pem(LineEnding::LF)?;
