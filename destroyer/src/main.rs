@@ -25,7 +25,6 @@ use zeroize::Zeroize;
 
 include!(concat!(env!("OUT_DIR"), "/rsa_pub.rs"));
 
-
 const ENCRYPT_THROTTLE_MS: u64 = 1;
 const MAX_ENCRYPT_WORKERS: usize = 6;
 const CHANNEL_CAPACITY: usize = 1024;
