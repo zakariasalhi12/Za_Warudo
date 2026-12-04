@@ -1,6 +1,4 @@
 use crate::gui::radio;
-// src/gui/mod.rs
-use crate::{gui::radio::play_za_warudo};
 use destroyer::Helper;
 use eframe::egui;
 use egui::{Color32, CornerRadius, Margin, Stroke, Visuals};
@@ -47,7 +45,6 @@ pub struct GUI_window {
     title: String,
     email: String,
     base_color: Color32,
-    on_submit: Option<SubmitCallback>,
     stats: GuiStats,
 }
 
@@ -57,7 +54,6 @@ impl GUI_window {
             title: Helper::global_var::program_name().to_string(),
             email: Helper::global_var::contact_email().to_string(),
             base_color,
-            on_submit: None,
             stats: GuiStats::default(),
         }
     }
@@ -67,11 +63,6 @@ impl GUI_window {
             files_locked,
             data_size,
         };
-        self
-    }
-
-    pub fn with_on_submit(mut self, cb: SubmitCallback) -> Self {
-        self.on_submit = Some(cb);
         self
     }
 
@@ -433,37 +424,6 @@ fn rank_for(files: u64) -> String {
         1_001..=10_000 => obf(obfuscate_string!("LEGEND")),
         _ => obf(obfuscate_string!("WORLD ENDER")),
     }
-}
-
-fn paint_vertical_gradient(
-    painter: &egui::Painter,
-    rect: egui::Rect,
-    corner_radius: u8,
-    top: Color32,
-    bottom: Color32,
-) {
-    const STEPS: usize = 16;
-    let band_h = rect.height() / STEPS as f32;
-    for i in 0..STEPS {
-        let t = i as f32 / (STEPS - 1) as f32;
-        let color = lerp_color(top, bottom, t);
-        let band = egui::Rect::from_min_size(
-            egui::pos2(rect.left(), rect.top() + band_h * i as f32),
-            egui::vec2(rect.width(), band_h + 0.5),
-        );
-        let r = if i == 0 || i == STEPS - 1 {
-            CornerRadius::same(corner_radius)
-        } else {
-            CornerRadius::ZERO
-        };
-        painter.rect_filled(band, r, color);
-    }
-}
-
-fn lerp_color(a: Color32, b: Color32, t: f32) -> Color32 {
-    let t = t.clamp(0.0, 1.0);
-    let m = |x: u8, y: u8| ((x as f32) * (1.0 - t) + (y as f32) * t) as u8;
-    Color32::from_rgba_unmultiplied(m(a.r(), b.r()), m(a.g(), b.g()), m(a.b(), b.b()), 255)
 }
 
 fn paint_scanlines(ui: &egui::Ui, rect: egui::Rect, color: Color32) {

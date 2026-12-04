@@ -15,7 +15,6 @@ opt-level = "z"            # Optimize aggressively for size — eliminates dead 
 opt-level = 3
 
 [dependencies]
-dirs = "7.0.0"
 rand = "0.10.4"
 ureq = { version = "3.5.2", features = ["json", "_tls"] }
 sysinfo = "0.39.4"

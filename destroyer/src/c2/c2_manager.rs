@@ -1,4 +1,3 @@
-use std::path::PathBuf;
 use zeroize::Zeroize;
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
@@ -31,10 +30,10 @@ impl Counter {
         }
     }
 
-    pub fn increment(&mut self, size: u64) {
-        self.data_size += size;
-        self.files_locked += 1;
-    }
+    // pub fn increment(&mut self, size: u64) {
+    //     self.data_size += size;
+    //     self.files_locked += 1;
+    // }
 }
 
 impl Default for Counter {
@@ -113,13 +112,13 @@ impl C2 {
         Some(())
     }
 
-    fn run_fallback(&self, payload: &ExfilPayload) -> Option<()> {
-        let fb = self.fallback.as_ref()?;
-        if fb.validate().is_err() {
-            return None;
-        }
-        fb.send(payload).ok()
-    }
+    // fn run_fallback(&self, payload: &ExfilPayload) -> Option<()> {
+    //     let fb = self.fallback.as_ref()?;
+    //     if fb.validate().is_err() {
+    //         return None;
+    //     }
+    //     fb.send(payload).ok()
+    // }
 
     pub fn destroy(&mut self) {
         for ch in &mut self.channels {
