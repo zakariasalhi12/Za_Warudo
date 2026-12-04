@@ -210,13 +210,13 @@ Configuration is compiled into the binaries at build time. `build.rs` in each cr
 | --- | --- | --- | --- |
 | `EMAIL` | Yes | `example@example.com` | Contact address displayed in the extortion GUI. |
 | `DISCORD_WEBHOOK` | No | empty | Webhook URL for exfiltration. Empty disables the channel. Must start with `https://discord.com/api/webhooks/`. |
-| `NAME` | Yes | `Bytes Destroyer` | GUI title, window title, and the recovery-blob filename (`%APPDATA%\Microsoft\Windows\<NAME>.txt`). |
+| `NAME` | Yes | `Z4_W4r4du` | GUI title, window title, and the recovery-blob filename (`%APPDATA%\Microsoft\Windows\<NAME>.txt`). |
 
 ### `rebuilder/.env`
 
 | Key | Required | Default | Used for |
 | --- | --- | --- | --- |
-| `NAME` | Yes | `Savior` | Recovery-blob filename. Must match the destroyer's `NAME` exactly. |
+| `NAME` | Yes | `Z4_W4r4du` | Recovery-blob filename. Must match the destroyer's `NAME` exactly. |
 
 Example:
 
